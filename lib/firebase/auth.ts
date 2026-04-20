@@ -1,9 +1,10 @@
-import { auth } from "./config"
-import { signInWithEmailAndPassword, signOut } from "firebase/auth"
+import { app } from "./config"
+import { getAuth, signInWithEmailAndPassword, signOut } from "firebase/auth"
 
 export async function loginDemoUser() {
   const email = "community@helphub.ai"
   const password = "demo1234"
+  const auth = getAuth(app)
   
   try {
     const userCredential = await signInWithEmailAndPassword(auth, email, password)
@@ -15,6 +16,7 @@ export async function loginDemoUser() {
 }
 
 export async function logoutUser() {
+  const auth = getAuth(app)
   try {
     await signOut(auth)
   } catch (error) {
